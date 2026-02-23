@@ -1,0 +1,29 @@
+## [닷넷 및 빌드 결과물]
+bin/
+obj/
+publish/
+/out/
+
+## [Rider 및 IntelliJ 캐시 - Gemini 무한 로딩 해결 핵심]
+.idea/
+*.iws
+*.out
+*.apphost.exe
+
+## [사용자 설정 및 로컬 환경 파일]
+*.user
+*.userosscache
+*.sln.docstates
+
+## [운영체제 관련 불필요 파일]
+.DS_Store
+Thumbs.db
+
+## [Avalonia UI 및 라이브러리 캐시]
+.avalonia/
+_ReSharper.Caches/
+
+## [로그 및 데이터 - Moxa 통신 로그 방지]
+*.log
+logs/
+data/*.db
