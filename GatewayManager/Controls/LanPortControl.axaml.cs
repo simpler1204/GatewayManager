@@ -39,7 +39,7 @@ public partial class LanPortControl : UserControl
         {
             if (PortLabel != null)
             {
-                PortLabel.Text = change.NewValue?.ToString();
+                PortLabel.Text = change.GetNewValue<string>();
             }
         }
         else if (change.Property == StateProperty)
