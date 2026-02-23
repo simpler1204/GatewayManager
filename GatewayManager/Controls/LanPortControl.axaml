@@ -1,0 +1,34 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="60" d:DesignHeight="60"
+             x:Class="GatewayManager.Controls.LanPortControl">
+    
+    <StackPanel HorizontalAlignment="Center" Spacing="2">
+        <!-- RJ45 Connector Shape -->
+        <Border Width="30" Height="25" Background="#CCCCCC" BorderBrush="#666" BorderThickness="1" CornerRadius="2">
+            <Border Background="#222" Margin="4,4,4,0" CornerRadius="1,1,0,0">
+                <!-- Pins -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="1" Margin="0,2,0,0">
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                    <Rectangle Width="1" Height="4" Fill="Gold"/>
+                </StackPanel>
+            </Border>
+        </Border>
+        
+        <!-- Link/Act LEDs -->
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0,2,0,0">
+            <Ellipse Name="LinkLed" Width="5" Height="5" Fill="#444"/>
+            <Ellipse Name="ActLed" Width="5" Height="5" Fill="#444"/>
+        </StackPanel>
+        
+        <TextBlock Name="PortLabel" Text="LAN1" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+    </StackPanel>
+</UserControl>

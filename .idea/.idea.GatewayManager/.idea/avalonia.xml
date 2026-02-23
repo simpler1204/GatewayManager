@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="GatewayManager/Controls/LanPortControl.axaml" value="GatewayManager/GatewayManager.csproj" />
+        <entry key="GatewayManager/Controls/Moxa8410Control.axaml" value="GatewayManager/GatewayManager.csproj" />
+        <entry key="GatewayManager/Controls/SerialPortControl.axaml" value="GatewayManager/GatewayManager.csproj" />
+        <entry key="GatewayManager/Views/MainWindow.axaml" value="GatewayManager/GatewayManager.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

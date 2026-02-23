@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GatewayManager", "GatewayManager\GatewayManager.csproj", "{5AD920B8-89AA-4C91-8F23-FDE9A13CF299}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5AD920B8-89AA-4C91-8F23-FDE9A13CF299}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AD920B8-89AA-4C91-8F23-FDE9A13CF299}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AD920B8-89AA-4C91-8F23-FDE9A13CF299}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AD920B8-89AA-4C91-8F23-FDE9A13CF299}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

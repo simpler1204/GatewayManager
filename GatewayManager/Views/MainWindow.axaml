@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GatewayManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:scott="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+        xmlns:controls="clr-namespace:GatewayManager.Controls"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="800"
+        x:Class="GatewayManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Moxa UC8410A Monitor">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+        <!-- Connection Controls -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+            <TextBox Text="{Binding Host}" Watermark="IP Address" Width="150"/>
+            <TextBox Text="{Binding Username}" Watermark="Username" Width="100"/>
+            <TextBox Text="{Binding Password}" Watermark="Password" PasswordChar="*" Width="100"/>
+            <Button Command="{Binding ToggleConnectionCommand}">
+                 <Panel>
+                     <TextBlock Text="Connect" IsVisible="{Binding !IsConnected}"/>
+                     <TextBlock Text="Disconnect" IsVisible="{Binding IsConnected}"/>
+                 </Panel>
+            </Button>
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <!-- Device Visualization & Stats -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,1*" Margin="0,0,0,20">
+            <!-- Moxa Device View -->
+            <Border Grid.Column="0" Margin="0,0,20,0">
+                <controls:Moxa8410Control 
+                    Lan1State="{Binding Lan1State}"
+                    Lan2State="{Binding Lan2State}"
+                    Lan3State="{Binding Lan3State}"
+                    Serial1State="{Binding Serial1State}"
+                    Serial2State="{Binding Serial2State}"
+                    Serial3State="{Binding Serial3State}"
+                    Serial4State="{Binding Serial4State}"
+                    Serial5State="{Binding Serial5State}"
+                    Serial6State="{Binding Serial6State}"
+                    Serial7State="{Binding Serial7State}"
+                    Serial8State="{Binding Serial8State}"
+                    HorizontalAlignment="Left"/>
+            </Border>
+
+            <!-- Current Stats Cards -->
+            <StackPanel Grid.Column="1" Spacing="10">
+                <Border Classes="StatCard">
+                    <StackPanel>
+                        <TextBlock Text="CPU Usage" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding CpuUsageText}" FontSize="24"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="StatCard">
+                    <StackPanel>
+                        <TextBlock Text="Memory Usage" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding MemoryUsageText}" FontSize="24"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="StatCard">
+                    <StackPanel>
+                        <TextBlock Text="Disk Usage" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding DiskUsageText}" FontSize="24"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Charts and Data -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="*,*">
+             <scott:AvaPlot Name="CpuPlot" Grid.Row="0" Grid.Column="0" Height="200"/>
+             <scott:AvaPlot Name="MemPlot" Grid.Row="0" Grid.Column="1" Height="200"/>
+        </Grid>
+    </Grid>
+    
+    <Window.Styles>
+        <Style Selector="Border.StatCard">
+            <Setter Property="Background" Value="#20808080"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="CornerRadius" Value="5"/>
+        </Style>
+    </Window.Styles>
+</Window>
